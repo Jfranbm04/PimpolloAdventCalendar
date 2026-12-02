@@ -25,57 +25,104 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
         type: 'text',
         highlight: true,
         content:
-          '¡Feliz 1 de diciembre, Pollico! He preparado este pequeño rincón solo para ti, para que cada día de diciembre empiece con una sonrisa (o una pequeña tontería mía).',
+          '¡Feliz 1 de diciembre princesa! He preparado este calendario de adviento solo para tí, para que cada día de diciembre empieces con una sonrisa. Disfruta tu regalo navideño guapa.',
       },
       {
         type: 'text',
         content:
-          'Iré llenando cada casilla poco a poco como buen elfo improvisador que soy. Así que guarda este enlace en la pantalla de inicio del móvil y vuelve cada día a las 00:00.',
+          'Irás abriendo cada casilla día a día como buena petardilla impaciente que eres (💕). Así que guarda este enlace y vuelve cada día a las 00:00.',
       },
       {
         type: 'coupon',
-        title: 'Vale inaugural: Abrazo sin prisa',
+        title: 'Vale inaugural: Abrazo infinito',
         description:
           'Canjeable hoy mismo, mañana o en cualquier momento en el que necesites recargar pilas.',
-        code: 'POLLICO-DIA01',
       },
     ],
   },
   2: {
-    title: 'Pequeña dosis de complicidad',
-    teaser: 'Segundo detalle navideño',
-    badge: 'Detalle',
+    title: 'Plan navideño',
     status: 'ready',
     blocks: [
       {
         type: 'text',
         content:
-          'Día 2 confirmado: oficialmente ya eres la persona favorita de Pimpollo un año más (aunque la competencia estaba bastante amañada a tu favor).',
+          'Como segundo día de diciembre quiero empezar la Navidad contigo.',
       },
       {
-        type: 'text',
-        highlight: true,
-        content:
-          'Nota del editor: aquí puedes añadir una foto vuestra en public/media/days/dia-02.jpg o una nota de voz cuando quieras.',
+        type: 'coupon',
+        title: 'Vale por: Escapada navideña en el centro',
+        description:
+          'Nos vamos a ver las luces, comprar algo y cenar por ahí.',
       },
+
     ],
   },
   3: {
-    title: 'Café y paseo',
-    teaser: 'Una pista para este finde',
-    badge: 'Plan juntos',
+    title: '8 meses contigo',
     status: 'ready',
     blocks: [
       {
         type: 'text',
-        content: '¡Buenos días, Pollico! Hoy toca empezar el día con calma.',
+        highlight: true,
+        content: 'Confirmado: oficialmente has conseguido ser mi persona favorita este año (aunque la competencia estaba bastante amañada a tu favor).',
       },
       {
-        type: 'image',
-        src: 'media/days/dia-03-foto.jpg', // El archivo real va en public/media/days/dia-03-foto.jpg
-        alt: 'Nosotros tomando café',
-        caption: 'De mis mañanas favoritas contigo.',
+        type: 'text',
+        content:
+          'Es por ello que te mereces una carta este día tan especial. 💌',
       },
+      // {
+      //   type: 'audio',
+      //   src: 'media/days/dia-03-nota.mp3',
+      //   title: 'Escúchame un segundo',
+      // },
+      // {
+      //   type: 'image',
+      //   src: 'media/days/dia-03-foto.jpg', // El archivo real va en public/media/days/dia-03-foto.jpg
+      //   alt: 'Nosotros tomando café',
+      //   caption: 'De mis mañanas favoritas contigo.',
+      // },
+    ],
+  },
+  4: {
+    title: 'Un día único',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content: 'Espero que estés preparada para recibir lo siguiente...  ',
+      },
+    ],
+  },
+  5: {
+    title: 'Rehén temporal',
+    teaser: 'Una pista para este finde',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content: 'Durante toda la Navidad puedes quedarte la primera sudadera que me quitaste. 😌 ',
+      },
+      {
+        type: 'text',
+        content: 'Después de repetírmelo hasta la saciedad, me ha quedado claro que te queda a tí mejor que a mi la sudadera. ',
+      },
+
+    ],
+  },
+  6: {
+    title: 'Un audio que expresa muchas cosas',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content: 'Como siempre me dices que te gusta escucharme, te dejo un audio donde te cuento algo que te interesa...',
+      },
+
       {
         type: 'audio',
         src: 'media/days/dia-03-nota.mp3',
@@ -85,9 +132,16 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
   },
 };
 
+
+
+
+
+
+
+
 const PENDING_TEASERS = [
-  'Pimpollo sigue envolviendo este detalle…',
-  'Sorpresa en el taller de los elfos',
+  'Juanfran sigue envolviendo este detalle…',
+  'Sorpresa en el taller de los pingüinos',
   'Casi listo, ¡falta el lazo!',
   'Guardando algo bonito para Pollico',
 ];
@@ -106,7 +160,7 @@ export const ADVENT_DAYS: DayEntry[] = Array.from({ length: 24 }, (_, index) => 
     badge: 'En preparación',
     status: 'pending',
     pendingNote:
-      'Pimpollo todavía está dando los últimos retoques a este día para que te guste mucho. ¡Vuelve en un ratito, Pollico!',
+      'Juanfran todavía está dando los últimos retoques a este día para que te guste mucho. ¡Vuelve en un ratito, Pollico!',
     blocks: [],
   };
 });

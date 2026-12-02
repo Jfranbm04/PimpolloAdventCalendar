@@ -13,8 +13,8 @@ export const APP_CONFIG = {
   galleryUnlockAt: null as string | null,
 
   // Música ambiental (coloca tu archivo en public/media/ambient/ y actualiza la ruta)
-  ambientAudioSrc: 'media/ambient/navidad-suave.mp3',
-  ambientAudioTitle: 'Melodía navideña',
+  ambientAudioSrc: 'media/ambient/musica-fondo.mp3',
+  ambientAudioTitle: 'Fin de fiestas - Maka',
 
   // Acceso sencillo para Pollico:
   // SHA-256 de la contraseña ('030426') para no mostrarla literalmente a simple vista en el código.

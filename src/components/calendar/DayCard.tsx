@@ -68,13 +68,12 @@ export function DayCard({
     <button
       type="button"
       onClick={() => onSelect(entry, unlockState)}
-      className={`paper-card group relative flex min-h-[132px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border p-4 text-left text-forest-950 transition active:scale-[0.98] ${
-        isToday && !isOpened
+      className={`paper-card group relative flex min-h-[132px] cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border p-4 text-left text-forest-950 transition active:scale-[0.98] ${isToday && !isOpened
           ? 'today-glow border-gold-400'
           : isOpened
             ? 'border-gold-400/45 opacity-95 hover:opacity-100'
             : 'border-gold-400/60 shadow-lg hover:-translate-y-0.5'
-      }`}
+        }`}
     >
       <div className="flex items-start justify-between gap-2">
         <span className="font-display text-3xl font-semibold text-forest-950">
@@ -104,7 +103,7 @@ export function DayCard({
         </p>
         <p className="mt-1 text-[11px] font-medium text-forest-700/80">
           {isPending
-            ? 'Pimpollo lo está envolviendo'
+            ? 'Aún estoy envolviendo tu sorpresa'
             : isOpened
               ? 'Toca para volver a ver'
               : 'Toca para abrir'}

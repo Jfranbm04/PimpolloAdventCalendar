@@ -43,7 +43,7 @@ export function AdventGrid({
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-gold-300 uppercase">
               <StarBurstSvg className="h-4 w-4" />
-              <span>Diciembre {APP_CONFIG.year} · Hora de España</span>
+              <span>Diciembre {APP_CONFIG.year}</span>
             </div>
             <h2 className="font-display mt-1.5 text-2xl font-semibold text-cream-50 sm:text-3xl">
               24 días contigo, {APP_CONFIG.recipientName}
