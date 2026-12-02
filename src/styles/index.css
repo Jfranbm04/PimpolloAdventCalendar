@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-forest-950: #0f2219;
+  --color-forest-900: #142b20;
+  --color-forest-800: #1d3b2c;
+  --color-forest-700: #28513c;
+  --color-forest-600: #376b50;
+
+  --color-cream-50: #fdfaf3;
+  --color-cream-100: #faf4e6;
+  --color-cream-200: #f2e6cf;
+  --color-cream-300: #e6d2af;
+
+  --color-gold-300: #edd082;
+  --color-gold-400: #dfb456;
+  --color-gold-500: #c89634;
+  --color-gold-600: #9f7221;
+
+  --color-burgundy-500: #9d2b3e;
+  --color-burgundy-600: #7f1f30;
+  --color-burgundy-700: #611523;
+  --color-burgundy-800: #480e19;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-forest-950);
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(223, 180, 86, 0.08) 0%, transparent 42%),
+      radial-gradient(circle at 85% 22%, rgba(127, 31, 48, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(40, 81, 60, 0.28) 0%, transparent 55%);
+    min-height: 100dvh;
+  }
+}
+
+/* Textura suave tipo papel ilustrado para tarjetas y sobres */
+.paper-card {
+  background-color: var(--color-cream-100);
+  background-image:
+    radial-gradient(rgba(159, 114, 33, 0.06) 1px, transparent 0),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(242, 230, 207, 0.4) 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+
+/* Brillo sutil para la casilla disponible hoy */
+@keyframes gentleGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(223, 180, 86, 0.45), 0 10px 26px -6px rgba(223, 180, 86, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 2px rgba(237, 208, 130, 0.78), 0 14px 32px -4px rgba(223, 180, 86, 0.42);
+  }
+}
+
+.today-glow {
+  animation: gentleGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
