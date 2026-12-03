@@ -47,7 +47,7 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
       {
         type: 'text',
         content:
-          'Como segundo día de diciembre quiero empezar la Navidad contigo.',
+          'Como segundo día de diciembre quiero empezar la Navidad contigo con el plan mas charca de la historia.',
       },
       {
         type: 'coupon',
@@ -65,12 +65,7 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
       {
         type: 'text',
         highlight: true,
-        content: 'Confirmado: oficialmente has conseguido ser mi persona favorita este año (aunque la competencia estaba bastante amañada a tu favor).',
-      },
-      {
-        type: 'text',
-        content:
-          'Es por ello que te mereces una carta este día tan especial. 💌',
+        content: 'Es 3 de diciembre, y para celebrar que hace 8 meses nos conocimos, ésta vez no será una visita a tu ventana...',
       },
       // {
       //   type: 'audio',
@@ -92,13 +87,12 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
       {
         type: 'text',
         highlight: true,
-        content: 'Espero que estés preparada para recibir lo siguiente...  ',
+        content: 'La madrugada del 3 al 4 es especial, espero que estés preparada para recibir lo siguiente 🐧  ',
       },
     ],
   },
   5: {
     title: 'Rehén temporal',
-    teaser: 'Una pista para este finde',
     status: 'ready',
     blocks: [
       {
@@ -108,7 +102,7 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
       },
       {
         type: 'text',
-        content: 'Después de repetírmelo hasta la saciedad, me ha quedado claro que te queda a tí mejor que a mi la sudadera. ',
+        content: 'Después de repetírmelo hasta la saciedad, me ha quedado claro que te queda a tí mejor que a mí.',
       },
 
     ],
@@ -127,6 +121,39 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
         type: 'audio',
         src: 'media/days/dia-03-nota.mp3',
         title: 'Escúchame un segundo',
+      },
+    ],
+  },
+  7: {
+    title: 'Una obligación titánica',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content: 'Inauguro este día como el día oficial para empezar ataque a los titanes, no hay marcha atrás...',
+      },
+      {
+        type: 'image',
+        src: 'media/days/dia-07-foto.jpg', // El archivo real va en public/media/days/dia-03-foto.jpg
+        alt: 'Ataque a los titanes',
+        caption: 'Debes visitar el distrito Shiganshina. 😎',
+      },
+    ],
+  },
+  8: {
+    title: 'Revisa tu buzón',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content: 'Confirmado: oficialmente has conseguido ser mi persona favorita este año (aunque la competencia estaba bastante amañada a tu favor).',
+      },
+      {
+        type: 'text',
+        content:
+          'Es por ello que te mereces una carta este día tan especial. 💌',
       },
     ],
   },
