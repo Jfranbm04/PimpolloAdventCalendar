@@ -157,6 +157,323 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
       },
     ],
   },
+  9: {
+    title: 'Nuestra banda sonora',
+    teaser: 'Para ir llenándola juntos',
+    badge: 'Música',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Hoy no te regalo una canción suelta, sino un sitio solo nuestro donde ir guardando todas las que nos representen.',
+      },
+      {
+        type: 'text',
+        content:
+          'La idea es crear una playlist compartida desde cero e ir metiendo canciones los dos: las que nos recuerden al otro, las que vayamos descubriendo o las que nos gusten en común.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Playlist colaborativa',
+        description:
+          'Abrimos la playlist juntos hoy y la vamos rellenando sin límite.',
+      },
+    ],
+  },
+  10: {
+    title: 'Hoy mandas tú',
+    teaser: 'Comodín absoluto para elegir',
+    badge: 'Vale libre',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Cero objeciones por mi parte: hoy tienes un comodín total para decidir qué hacemos.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: El plan que tú quieras',
+        description:
+          'Elige el plan que más te apetezca hacer estas Navidades y yo digo que sí a todo.',
+      },
+    ],
+  },
+  11: {
+    title: 'Mesa para dos',
+    badge: 'Plan',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Para celebrar el fin de semana como se merece, te invito a cenar juntos y pegarnos el la noche juntos.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Cena especial',
+        description: "Unas hamburguesitas o qué?",
+      },
+    ],
+  },
+  12: {
+    title: 'Un lugar al que siempre has querido ir.',
+    teaser: 'Un plan de día completo',
+    badge: 'Planazo',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Prepara ropa cómoda y un bocadillo porque nos vamos a pasar el día al Parque de las Ciencias.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Visita completa al Parque de las Ciencias',
+        description:
+          'Exposiciones, BioDomo, Planetario y todo lo que nos dé tiempo a ver.',
+      },
+    ],
+  },
+  13: {
+    title: 'Operación sofá y manta',
+    teaser: 'Plan calentito de invierno',
+    badge: 'Plan casero',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Cuando el frío apriete, no hay mejor plan que encerrarnos en modo oso con una manta.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Noche de peli y manta',
+        description:
+          'Sofá, manta, palomitas y peli elegida por ti.',
+      },
+    ],
+  },
+  14: {
+    title: 'Sesión de spa casero',
+    teaser: 'Para recargar pilas de verdad',
+    badge: 'Mimos',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Porque te mereces parar el mundo un rato y dejarte cuidar sin hacer absolutamente nada.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Masaje + mimos sin prisas',
+        description:
+          'Incluye masaje relajante todo el tiempo que quieras y ración extra de abrazos y mimos. Válido cuando necesites desconectar.',
+      },
+    ],
+  },
+  15: {
+    title: 'Dale al play Pollico',
+    teaser: 'Un vídeo guardado para ti',
+    badge: 'Vídeo',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Llegamos a mitad de diciembre y quería dejarte este vídeo para que puedas verlo siempre que te apetezca sonreír un poco.',
+      },
+      {
+        type: 'video',
+        kind: 'local',
+        src: 'media/days/dia-15-video.mp4',
+        title: 'Vídeo sorpresa del día 15',
+      },
+    ],
+  },
+  16: {
+    title: 'Tarde de pique sano',
+    badge: 'Planazo',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'coupon',
+        title: 'Vale por: Día de juegos de mesa',
+        description:
+          'Una tarde entera jugando a juegos de mesa juntos, con amigos y sin pantallas.',
+      },
+    ],
+  },
+  17: {
+    title: 'La última pista',
+    teaser: 'Mira el final de tu playlist',
+    badge: 'Música',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          '¿Te acuerdas de la playlist que te dediqué? Hoy he añadido una última canción solo para ti.',
+      }
+    ],
+  },
+  18: {
+    title: 'Para que mi ropa siga oliendo a mi',
+    teaser: 'Un detalle que se queda contigo',
+    badge: 'Regalo',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Dicen que los olores guardan recuerdos mejor que las fotos. Hoy te doy un poco de mi perfume para que no olvides como huelo.',
+      },
+      {
+        type: 'text',
+        content:
+          'No te acostumbres eh?',
+      },
+    ],
+  },
+  19: {
+    title: 'Escapada navideña a Rute',
+    teaser: 'Museos, fábricas y mucha fructosa',
+    badge: 'Escapada',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Prepara el abrigo: nos vamos a pasar el día juntos a Rute para recorrer todos sus museos y fábricas.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Día completo en Rute',
+        description:
+          'Belén de chocolate, museos del turrón, mantecados, anís y paseo por el pueblo sin prisas. Canjeable el día de estas Navidades que mejor nos venga.',
+      },
+    ],
+  },
+  20: {
+    title: '¡Has desbloqueado la galería!',
+    teaser: 'Nuestro cofre de recuerdos ya está abierto',
+    badge: 'Recuerdos',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          '🎉 ¡HAS DESBLOQUEADO LA GALERÍA DE IMÁGENES! Desde hoy mismo tienes abierta la pestaña «Recuerdos» en el menú superior.',
+      },
+      {
+        type: 'text',
+        content:
+          'He ido guardando ahí fotos y momentos especiales de los dos para que puedas volver a verlos siempre que quieras.',
+      },
+    ],
+  },
+  21: {
+    title: '¡Sonríe, Pollico!',
+    teaser: 'Más recuerdos para la galería',
+    badge: 'Recuerdos',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Ahora que ya tenemos abierta la galería de recuerdos, toca llenarla todavía más con fotos nuevas de estas Navidades.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Sesión de fotos navideña',
+        description:
+          'Nos ponemos guapos  y nos hacemos una buena sesión de fotos juntos para guardar el recuerdo.',
+      },
+    ],
+  },
+  22: {
+    title: 'El Gordo de diciembre',
+    teaser: 'Sorteo especial de Navidad',
+    badge: 'Lotería & Vale',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Hoy es 22 de diciembre y toda España está pendiente del sorteo… aunque a mí el Gordo de verdad ya me tocó el 3 de abril contigo.',
+      },
+      {
+        type: 'coupon',
+        title: 'Vale por: Desayuno sorpresa',
+        description:
+          'Como premio seguro sin necesidad de décimo: un desayuno especial para empezar de 10 el día.',
+      },
+    ],
+  },
+  23: {
+    title: 'Un regalito de Navidad',
+    badge: 'Regalo',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Mañana ya es Nochebuena y yo le he escrito tu carta a Papa Noel.',
+      },
+      {
+        type: 'text',
+        content:
+          'Ver a verme estos días que tengo algo para ti...',
+      },
+    ],
+  },
+  24: {
+    title: 'La última nota de este adviento',
+    teaser: 'Hecha con mis manos para ti',
+    badge: 'Nochebuena',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          '24 días después cerramos este calendario, pero lo bonito sigue cada día contigo. Hoy te regalo una canción a la guitarra pensada solo para ti.',
+      },
+      {
+        type: 'text',
+        content:
+          'Sea escuchándola grabada o tocándotela en directo mirándote a los ojos, cada acorde va por ti. ¡Feliz Nochebuena, princesa! 💕',
+      },
+      // Si decides subirla como audio o vídeo local, descomenta el bloque que prefieras:
+      // {
+      //   type: 'audio',
+      //   src: 'media/days/dia-24-guitarra.mp3',
+      //   title: 'Tu canción a la guitarra',
+      // },
+      // {
+      //   type: 'video',
+      //   kind: 'local',
+      //   src: 'media/days/dia-24-guitarra.mp4',
+      //   title: 'Tu canción a la guitarra',
+      // },
+    ],
+  },
 };
 
 

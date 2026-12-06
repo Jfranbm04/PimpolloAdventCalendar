@@ -1,13 +1,14 @@
-import { ExternalLink, Music, Ticket } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Music, Ticket } from 'lucide-react';
 import type { ContentBlock } from '../../types/calendar';
 import { resolveMediaUrl } from '../../utils/media';
 
 interface MediaRendererProps {
   blocks: ContentBlock[];
+  isRedeemed?: boolean;
   onMediaPlay?: () => void;
 }
 
-export function MediaRenderer({ blocks, onMediaPlay }: MediaRendererProps) {
+export function MediaRenderer({ blocks, isRedeemed = false, onMediaPlay }: MediaRendererProps) {
   return (
     <div className="space-y-4">
       {blocks.map((block, index) => {
@@ -138,16 +139,39 @@ export function MediaRenderer({ blocks, onMediaPlay }: MediaRendererProps) {
             return (
               <div
                 key={index}
-                className="relative overflow-hidden rounded-2xl border-2 border-dashed border-burgundy-600/45 bg-gradient-to-br from-cream-50 to-cream-200/80 p-4 shadow-sm"
+                className={`relative overflow-hidden rounded-2xl border-2 border-dashed p-4 shadow-sm transition ${
+                  isRedeemed
+                    ? 'border-emerald-600/45 bg-emerald-50/70 opacity-85'
+                    : 'border-burgundy-600/45 bg-gradient-to-br from-cream-50 to-cream-200/80'
+                }`}
               >
                 <div className="flex items-start gap-3">
-                  <div className="rounded-xl bg-burgundy-600 p-2.5 text-cream-50 shadow-sm">
-                    <Ticket className="h-5 w-5" />
+                  <div
+                    className={`rounded-xl p-2.5 text-cream-50 shadow-sm ${
+                      isRedeemed ? 'bg-emerald-700' : 'bg-burgundy-600'
+                    }`}
+                  >
+                    {isRedeemed ? (
+                      <CheckCircle2 className="h-5 w-5" />
+                    ) : (
+                      <Ticket className="h-5 w-5" />
+                    )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-display text-base font-semibold text-burgundy-700">
-                      {block.title}
-                    </h4>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4
+                        className={`font-display text-base font-semibold ${
+                          isRedeemed ? 'text-emerald-900' : 'text-burgundy-700'
+                        }`}
+                      >
+                        {block.title}
+                      </h4>
+                      {isRedeemed && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-600/35 bg-emerald-600/15 px-2 py-0.5 text-[10px] font-bold tracking-wide text-emerald-800 uppercase">
+                          Canjeado
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 text-xs leading-relaxed text-forest-900/85 sm:text-sm">
                       {block.description}
                     </p>

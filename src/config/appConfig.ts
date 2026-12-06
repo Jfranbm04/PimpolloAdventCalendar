@@ -8,9 +8,8 @@ export const APP_CONFIG = {
   timezone: 'Europe/Madrid',
 
   // Desbloqueo de la galería:
-  // Déjalo en `null` mientras no tengas fecha asignada (permanecerá bloqueada con candado).
-  // Cuando elijas el día/hora, cámbialo por ejemplo a: '2026-12-24T00:00:00'
-  galleryUnlockAt: null as string | null,
+  // Se desbloquea el día 20 de diciembre a las 00:00 (coincidiendo con la casilla del día 20).
+  galleryUnlockAt: '2026-12-20T00:00:00' as string | null,
 
   // Música ambiental (coloca tu archivo en public/media/ambient/ y actualiza la ruta)
   ambientAudioSrc: 'media/ambient/musica-fondo.mp3',

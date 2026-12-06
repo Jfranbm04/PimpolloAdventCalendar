@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { Sparkles } from 'lucide-react';
+import { CheckCircle2, Sparkles, Ticket } from 'lucide-react';
 import { APP_CONFIG } from '../../config/appConfig';
-import type { DayEntry, DayUnlockState } from '../../types/calendar';
+import type { DayEntry, DayUnlockState, GiftRedeemStatus } from '../../types/calendar';
 import {
   formatCountdown,
   getDayOpenParts,
@@ -15,6 +15,7 @@ import { DayCard } from './DayCard';
 interface AdventGridProps {
   days: DayEntry[];
   openedDays: number[];
+  redeemedStatuses: Record<number, GiftRedeemStatus>;
   nowMadrid: MadridDateParts;
   onSelectDay: (entry: DayEntry, unlockState: DayUnlockState) => void;
 }
@@ -22,6 +23,7 @@ interface AdventGridProps {
 export function AdventGrid({
   days,
   openedDays,
+  redeemedStatuses,
   nowMadrid,
   onSelectDay,
 }: AdventGridProps) {
@@ -31,6 +33,13 @@ export function AdventGrid({
   );
 
   const unlockedCount = states.filter((s) => s.state !== 'locked').length;
+  const readyUnlockedDays = states.filter(
+    (s) => s.state !== 'locked' && s.entry.status === 'ready',
+  );
+  const redeemedCount = readyUnlockedDays.filter(
+    (s) => redeemedStatuses[s.entry.day] === 'canjeado',
+  ).length;
+  const pendingRedeemCount = readyUnlockedDays.length - redeemedCount;
   const nextLocked = states.find((s) => s.state === 'locked');
   const nextMs = nextLocked
     ? getMsUntilTarget(getDayOpenParts(nextLocked.entry.day), nowMadrid)
@@ -52,6 +61,18 @@ export function AdventGrid({
               Cada casilla se abre a las 00:00. Tienes {unlockedCount} de 24 disponibles
               {openedDays.length > 0 ? ` y ya has abierto ${openedDays.length}` : ''}.
             </p>
+            {readyUnlockedDays.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  {redeemedCount} {redeemedCount === 1 ? 'canjeado' : 'canjeados'}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 bg-gold-400/15 px-3 py-1 text-xs font-semibold text-gold-300">
+                  <Ticket className="h-3.5 w-3.5" />
+                  {pendingRedeemCount} sin canjear
+                </span>
+              </div>
+            )}
           </div>
 
           {nextLocked ? (
@@ -86,6 +107,7 @@ export function AdventGrid({
             entry={entry}
             unlockState={state}
             isOpened={openedDays.includes(entry.day)}
+            isRedeemed={redeemedStatuses[entry.day] === 'canjeado'}
             isNextToUnlock={nextLocked?.entry.day === entry.day}
             nowMadrid={nowMadrid}
             onSelect={onSelectDay}

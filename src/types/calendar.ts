@@ -54,6 +54,8 @@ export interface DayEntry {
 
 export type DayUnlockState = 'locked' | 'available_today' | 'unlocked_past';
 
+export type GiftRedeemStatus = 'canjeado' | 'sin canjear';
+
 export interface GalleryItem {
   id: string;
   type: 'image' | 'video';

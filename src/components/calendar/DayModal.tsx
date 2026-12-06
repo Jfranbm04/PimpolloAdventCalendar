@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Clock, Gift, Lock, X } from 'lucide-react';
+import { CheckCircle2, Clock, Gift, Lock, Ticket, X } from 'lucide-react';
 import type { DayEntry, DayUnlockState } from '../../types/calendar';
 import {
   formatCountdown,
@@ -13,16 +13,20 @@ import { MediaRenderer } from '../media/MediaRenderer';
 interface DayModalProps {
   entry: DayEntry | null;
   unlockState: DayUnlockState | null;
+  isRedeemed: boolean;
   nowMadrid: MadridDateParts;
   onClose: () => void;
+  onToggleRedeem: (day: number) => void;
   onMediaPlay?: () => void;
 }
 
 export function DayModal({
   entry,
   unlockState,
+  isRedeemed,
   nowMadrid,
   onClose,
+  onToggleRedeem,
   onMediaPlay,
 }: DayModalProps) {
   useEffect(() => {
@@ -112,8 +116,58 @@ export function DayModal({
             </p>
           </div>
         ) : (
-          <div className="mt-2">
-            <MediaRenderer blocks={entry.blocks} onMediaPlay={onMediaPlay} />
+          <div className="mt-2 space-y-5">
+            <MediaRenderer
+              blocks={entry.blocks}
+              isRedeemed={isRedeemed}
+              onMediaPlay={onMediaPlay}
+            />
+
+            <div
+              className={`flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                isRedeemed
+                  ? 'border-emerald-600/35 bg-emerald-50/80'
+                  : 'border-gold-500/45 bg-gold-300/18'
+              }`}
+            >
+              <div className="flex items-start gap-2.5">
+                <div
+                  className={`mt-0.5 rounded-full p-1.5 ${
+                    isRedeemed
+                      ? 'bg-emerald-600/15 text-emerald-800'
+                      : 'bg-amber-500/20 text-amber-900'
+                  }`}
+                >
+                  {isRedeemed ? (
+                    <CheckCircle2 className="h-4 w-4" />
+                  ) : (
+                    <Ticket className="h-4 w-4" />
+                  )}
+                </div>
+                <div>
+                  <p className="text-xs font-bold tracking-wide uppercase text-forest-950">
+                    {isRedeemed ? 'Estado: Canjeado' : 'Estado: Sin canjear'}
+                  </p>
+                  <p className="text-xs text-forest-800/85">
+                    {isRedeemed
+                      ? 'Ya habéis disfrutado o utilizado este regalo.'
+                      : 'Pendiente de utilizar o disfrutar estas Navidades.'}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onToggleRedeem(entry.day)}
+                className={`shrink-0 cursor-pointer rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
+                  isRedeemed
+                    ? 'border border-emerald-700/30 bg-white/80 text-emerald-900 hover:bg-white'
+                    : 'bg-burgundy-600 text-cream-50 shadow-sm hover:bg-burgundy-700'
+                }`}
+              >
+                {isRedeemed ? 'Marcar sin canjear' : 'Marcar como canjeado'}
+              </button>
+            </div>
           </div>
         )}
 

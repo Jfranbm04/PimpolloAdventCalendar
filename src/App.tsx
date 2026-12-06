@@ -5,8 +5,14 @@ import { GALLERY_ITEMS } from './data/gallery';
 import { useAdventClock } from './hooks/useAdventClock';
 import { useAmbientAudio } from './hooks/useAmbientAudio';
 import { useAuth } from './hooks/useAuth';
-import type { DayEntry, DayUnlockState, SectionId } from './types/calendar';
-import { clearOpenedDays, loadOpenedDays, saveOpenedDays } from './utils/storage';
+import type { DayEntry, DayUnlockState, GiftRedeemStatus, SectionId } from './types/calendar';
+import {
+  clearOpenedDays,
+  loadOpenedDays,
+  loadRedeemedStatuses,
+  saveOpenedDays,
+  saveRedeemedStatuses,
+} from './utils/storage';
 import { LoginScreen } from './components/auth/LoginScreen';
 import { AdventGrid } from './components/calendar/AdventGrid';
 import { DayModal } from './components/calendar/DayModal';
@@ -21,6 +27,9 @@ export function App() {
 
   const [activeSection, setActiveSection] = useState<SectionId>('calendar');
   const [openedDays, setOpenedDays] = useState<number[]>(() => loadOpenedDays());
+  const [redeemedStatuses, setRedeemedStatuses] = useState<Record<number, GiftRedeemStatus>>(() =>
+    loadRedeemedStatuses(),
+  );
   const [selectedDay, setSelectedDay] = useState<{
     entry: DayEntry;
     state: DayUnlockState;
@@ -36,6 +45,18 @@ export function App() {
         return next;
       });
     }
+  }, []);
+
+  const handleToggleRedeem = useCallback((day: number) => {
+    setRedeemedStatuses((prev) => {
+      const current = prev[day] ?? 'sin canjear';
+      const next: Record<number, GiftRedeemStatus> = {
+        ...prev,
+        [day]: current === 'canjeado' ? 'sin canjear' : 'canjeado',
+      };
+      saveRedeemedStatuses(next);
+      return next;
+    });
   }, []);
 
   const handleResetOpenedDays = useCallback(() => {
@@ -73,6 +94,7 @@ export function App() {
           <AdventGrid
             days={ADVENT_DAYS}
             openedDays={openedDays}
+            redeemedStatuses={redeemedStatuses}
             nowMadrid={nowMadrid}
             onSelectDay={handleSelectDay}
           />
@@ -91,8 +113,10 @@ export function App() {
       <DayModal
         entry={selectedDay?.entry ?? null}
         unlockState={selectedDay?.state ?? null}
+        isRedeemed={selectedDay ? redeemedStatuses[selectedDay.entry.day] === 'canjeado' : false}
         nowMadrid={nowMadrid}
         onClose={() => setSelectedDay(null)}
+        onToggleRedeem={handleToggleRedeem}
         onMediaPlay={ambient.pauseForMedia}
       />
 
