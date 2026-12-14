@@ -281,26 +281,6 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
     ],
   },
   15: {
-    title: 'Dale al play Pollico',
-    teaser: 'Un vídeo guardado para ti',
-    badge: 'Vídeo',
-    status: 'ready',
-    blocks: [
-      {
-        type: 'text',
-        highlight: true,
-        content:
-          'Llegamos a mitad de diciembre y quería dejarte este vídeo para que puedas verlo siempre que te apetezca sonreír un poco.',
-      },
-      {
-        type: 'video',
-        kind: 'local',
-        src: 'media/days/dia-15-video.mp4',
-        title: 'Vídeo sorpresa del día 15',
-      },
-    ],
-  },
-  16: {
     title: 'Tarde de pique sano',
     badge: 'Planazo',
     status: 'ready',
@@ -310,6 +290,26 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
         title: 'Vale por: Día de juegos de mesa',
         description:
           'Una tarde entera jugando a juegos de mesa juntos, con amigos y sin pantallas.',
+      },
+    ],
+  },
+  16: {
+    title: 'Dale al play Pollico',
+    teaser: 'Un vídeo guardado para ti',
+    badge: 'Vídeo',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content:
+          'Quería dejarte este vídeo para que puedas verlo siempre que te apetezca sonreír un poco.',
+      },
+      {
+        type: 'video',
+        kind: 'local',
+        src: 'media/days/dia-15-video.mp4',
+        title: 'Vídeo sorpresa del día 15',
       },
     ],
   },
