@@ -41,6 +41,10 @@ export function DayModal({
   if (!entry || !unlockState) return null;
 
   const isLocked = unlockState === 'locked';
+  const hasVideoBlock =
+    !isLocked &&
+    entry.status === 'ready' &&
+    entry.blocks.some((block) => block.type === 'video' && block.kind !== 'external');
   const msLeft = isLocked
     ? getMsUntilTarget(getDayOpenParts(entry.day), nowMadrid)
     : 0;
@@ -55,7 +59,9 @@ export function DayModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="paper-card relative max-h-[88dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-gold-400/50 p-6 pb-[calc(1.75rem+env(safe-area-inset-bottom))] text-forest-950 shadow-2xl sm:rounded-3xl sm:p-7"
+        className={`paper-card relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl border border-gold-400/50 p-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-forest-950 shadow-2xl sm:max-h-[90dvh] sm:rounded-3xl sm:p-7 ${
+          hasVideoBlock ? 'sm:max-w-2xl' : 'max-w-lg'
+        }`}
       >
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-forest-900/20 sm:hidden" />
 

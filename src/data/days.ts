@@ -92,6 +92,23 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
     ],
   },
   5: {
+    title: 'Un audio que expresa muchas cosas',
+    status: 'ready',
+    blocks: [
+      {
+        type: 'text',
+        highlight: true,
+        content: 'Como siempre me dices que te gusta escucharme, te dejo un audio donde te cuento algo que te interesa...',
+      },
+
+      {
+        type: 'audio',
+        src: 'media/days/Audio_dia5.mp3',
+        title: 'Escúchame un segundo',
+      },
+    ],
+  },
+  6: {
     title: 'Rehén temporal',
     status: 'ready',
     blocks: [
@@ -105,23 +122,6 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
         content: 'Después de repetírmelo hasta la saciedad, me ha quedado claro que te queda a tí mejor que a mí.',
       },
 
-    ],
-  },
-  6: {
-    title: 'Un audio que expresa muchas cosas',
-    status: 'ready',
-    blocks: [
-      {
-        type: 'text',
-        highlight: true,
-        content: 'Como siempre me dices que te gusta escucharme, te dejo un audio donde te cuento algo que te interesa...',
-      },
-
-      {
-        type: 'audio',
-        src: 'media/days/dia-03-nota.mp3',
-        title: 'Escúchame un segundo',
-      },
     ],
   },
   7: {
@@ -307,9 +307,9 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
       },
       {
         type: 'video',
-        kind: 'local',
-        src: 'media/days/dia-15-video.mp4',
-        title: 'Vídeo sorpresa del día 15',
+        kind: 'external',
+        src: 'https://drive.google.com/file/d/11ETA2FsGstbxjvifGaomjxRPojurC9qK/view?usp=sharing',
+        title: 'Ver vídeo sorpresa',
       },
     ],
   },
