@@ -453,12 +453,12 @@ const DAY_CONTENT: Partial<Record<number, Omit<DayEntry, 'day'>>> = {
         type: 'text',
         highlight: true,
         content:
-          '24 días después cerramos este calendario, pero lo bonito sigue cada día contigo. Hoy te regalo el detalle más personal que puedo darte.',
+          '24 días después cerramos este calendario, pero lo bonito sigue cada día contigo. Hoy te ofrezco mi regalo más personal.',
       },
       {
         type: 'text',
         content:
-          'Éste regalo lo canjeo yo... Te quedas mientras con la sorpresa. ¡Feliz Nochebuena, princesa! 💕',
+          'Este regalo lo canjearé yo llegado el momento... Te quedas mientras con la sorpresa. ¡Feliz Nochebuena, princesa! 💕',
       },
       // Si decides subirla como audio o vídeo local, descomenta el bloque que prefieras:
       // {
