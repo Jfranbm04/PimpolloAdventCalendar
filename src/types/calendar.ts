@@ -65,6 +65,9 @@ export interface GalleryItem {
   caption?: string;
   poster?: string;
   kind?: 'local' | 'embed' | 'external';
+  /** Dimensiones naturales (respetando orientación EXIF) para el mosaico */
+  width?: number;
+  height?: number;
 }
 
 export interface SectionDefinition {
